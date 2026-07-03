@@ -34,6 +34,10 @@ class User_Taxonomy_Manager {
      * @return void
      */
     public function user_profile_taxonomy_fields($user) {
+        if ( ! $this->current_user_can_manage_user_taxonomy_terms( $user->ID ) ) {
+            return;
+        }
+
         $restrictive_taxonomy = Restrictive_Taxonomy::get_instance();
         $taxonomy_id = $restrictive_taxonomy->get_restrictive_taxonomy_id();
         
@@ -82,7 +86,7 @@ class User_Taxonomy_Manager {
      * @return bool|void
      */
     public function save_user_profile_taxonomy_fields( $user_id ) {
-        if ( ! current_user_can( 'edit_user', $user_id ) ) {
+        if ( ! $this->current_user_can_manage_user_taxonomy_terms( $user_id ) ) {
             return false;
         }
 
@@ -111,6 +115,17 @@ class User_Taxonomy_Manager {
         $selected_terms = array_values( array_filter( array_map( 'absint', $selected_terms ) ) );
 
         update_user_meta( $user_id, $meta_key, $selected_terms );
+    }
+
+    /**
+     * Whether the current user can manage restrictive taxonomy terms for a user.
+     *
+     * @since 0.0.4
+     * @param int $user_id User ID
+     * @return bool
+     */
+    private function current_user_can_manage_user_taxonomy_terms( $user_id ) {
+        return current_user_can( 'manage_options' ) && current_user_can( 'edit_user', $user_id );
     }
 
     /**

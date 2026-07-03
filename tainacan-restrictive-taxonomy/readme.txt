@@ -93,6 +93,10 @@ The optional admin listing filter uses Tainacan's `tainacan-fetch-args` hook and
 
 == Changelog ==
 
+= 0.0.4 =
+* Adds a permission check to prevent users from managing other users' restrictive taxonomy terms
+* Bump plugin version
+
 = 0.0.3 =
 * Add **Filter items in admin** setting to optionally hide non-editable items from the Tainacan admin listing
 * Bump plugin version
@@ -109,8 +113,9 @@ The optional admin listing filter uses Tainacan's `tainacan-fetch-args` hook and
 
 == Upgrade Notice ==
 
-= 0.0.3 =
-Adds an optional setting to control whether non-editable items appear in the Tainacan admin. Filtering remains enabled by default for existing sites.
+= 0.0.4 =
+* Adds a permission check to prevent users from managing other users' restrictive taxonomy terms
+* Bump plugin version
 
 == Development ==
 
